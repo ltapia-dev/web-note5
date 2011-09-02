@@ -1,10 +1,19 @@
 (function($, root){
 
-    var OneEdit = function(el, opts){
-        this.el = $(el);
-        this.doc = $(document);
-        this.opts = $.extend({}, $.fn.oneEdit.defaults, opts); 
+    var ToolbarItem = function(el, opts){
+        this.el = el;
+        this.opts = opts;
         this.init();
+    }
+
+    ToolbarItem.prototype = {
+        init: function(){
+            //
+        },
+        // 
+        apply: function(){
+            throw Error('Not Implemented Error');
+        }
     }
 
     var Box = function(plane){
@@ -20,7 +29,13 @@
                 && point[0] >= this.plane[3] - padd; // left   
         }
     }
-    // global function
+
+    var OneEdit = function(el, opts){
+        this.el = $(el);
+        this.doc = $(document);
+        this.opts = $.extend({}, $.fn.oneEdit.defaults, opts); 
+        this.init();
+    }
 
     OneEdit.prototype = {
         init: function(){
@@ -112,20 +127,25 @@
             
             var mousePoint = [e.pageX, e.pageY];
             
-            if(this.box.hasPoint(mousePoint, 15)){
+            if(this.box.hasPoint(mousePoint, 10)){
                 if(this.opacity !== 1) {
                     this.opacity = 1;
                     this.wrapper.animate({ opacity: this.opacity }, 110);
                 }
             }
-            else if(this.box.hasPoint(mousePoint, 65)){ // has point with 80px padding on box
+            else if(this.box.hasPoint(mousePoint, 85)){ // has point with 80px padding on box
                 if(this.opacity !== 0.4) {
                     this.opacity = 0.4;
                     this.wrapper.animate({ opacity: this.opacity }, 110);
                 }
             }
-            else
-                this.close();
+            else{
+                //this.close();
+                if(this.opacity !== 0.0) {
+                    this.opacity = 0.0;
+                    this.wrapper.animate({ opacity: this.opacity }, 110);
+                }
+            }
         }
     }
 
@@ -134,6 +154,7 @@
             $(this).data('OneEdit', new OneEdit(this, options));
         });
     }
+
     // TODO: make class for toolbar item so this association is clean
     $.fn.oneEdit.defaults = {
         toolbar: {
@@ -151,6 +172,7 @@
                         data.textSelect('select');
                         this.range = $.textSelect('getRange');
                     }
+                    //so then what is the point in doing the start != var wholeText = this.range....
                 }   
             },
             italic : {
